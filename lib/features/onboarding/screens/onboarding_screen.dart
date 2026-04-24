@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import '../../../core/constants/colors.dart';
+import '../../../core/constants/routes.dart';
 import '../models/onboarding_model.dart';
 import '../widgets/onboarding_body.dart';
 
+/// Screen that introduces the app's key features to new users via a slider.
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
 
@@ -26,10 +29,18 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       title: 'Here for You, Always',
       description:
           'Save your test results, access prescriptions, and manage appointments in one place.',
+      buttonText: 'Next',
+    ),
+    OnboardingModel(
+      image: 'assets/images/onboard_three.png',
+      title: 'Secure & Reliable',
+      description:
+          'Your health data is encrypted and safe with us. Connect with doctors securely.',
       buttonText: 'Get started',
     ),
   ];
 
+  /// Moves to the next page or navigates to the Auth Gateway if on the last page.
   void _handleNext() {
     if (_currentPage < _pages.length - 1) {
       _controller.nextPage(
@@ -37,14 +48,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         curve: Curves.easeInOut,
       );
     } else {
-      Navigator.pushReplacementNamed(context, '/auth-gateway');
+      Navigator.pushReplacementNamed(context, AppRoutes.authGateway);
     }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FEFE),
+      backgroundColor: AppColors.backgroundLight,
       body: SafeArea(
         child: Column(
           children: [
@@ -57,6 +68,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     OnboardingBody(data: _pages[index]),
               ),
             ),
+            // Page Indicator
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: List.generate(
@@ -68,26 +80,30 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   width: _currentPage == index ? 24 : 8,
                   decoration: BoxDecoration(
                     color: _currentPage == index
-                        ? const Color(0xFF2A6B6B)
+                        ? AppColors.primaryTeal
                         : Colors.grey[300],
                     borderRadius: BorderRadius.circular(4),
                   ),
                 ),
               ),
             ),
+            // Action Button
             Padding(
               padding: const EdgeInsets.all(32.0),
               child: ElevatedButton(
                 onPressed: _handleNext,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF2A6B6B),
+                  backgroundColor: AppColors.primaryTeal,
                   foregroundColor: Colors.white,
                   minimumSize: const Size(double.infinity, 56),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(28),
                   ),
                 ),
-                child: Text(_pages[_currentPage].buttonText),
+                child: Text(
+                  _pages[_currentPage].buttonText,
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
               ),
             ),
           ],

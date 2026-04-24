@@ -16,10 +16,11 @@ Each feature in `lib/features/` contains its own Clean Architecture layers:
     - [x] Auth Gateway (Login/Signup options) screen
     - [x] Functional Splash Screen
     - [x] Splash -> Onboarding -> Auth flow
-
 - [ ] Authentication (Feature: `auth`)
+    - [x] Sign up UI with real-time password validation
+    - [ ] Login UI
     - [ ] Firebase Auth integration
-    - [ ] Sign up / Login UI
+    - [ ] Auth State Management (Provider)
 - [ ] User Profile (Feature: `profile`)
 - [ ] Doctor Listing (Feature: `doctor_listing`)
 - [ ] Appointment Booking (Feature: `appointments`)
@@ -42,3 +43,9 @@ Each feature in `lib/features/` contains its own Clean Architecture layers:
 - Created `SplashScreen` with a 3-second delay.
 - Updated `AppColors` for consistent branding.
 - Linked Splash -> Onboarding -> Auth Gateway flow.
+
+### [Date] - Auth Feature: Signup UI
+- Created `lib/features/auth` structure.
+- Implemented `CustomTextField` and `ValidationItem` reusable widgets.
+- Developed `SignupScreen` with real-time password validation logic.
+- Integrated `AppColors` for consistent styling across the auth flow.

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../core/constants/colors.dart';
+import '../../../core/constants/routes.dart';
 
 /// Entry screen after onboarding, offering Login and Signup options.
 class AuthGatewayScreen extends StatelessWidget {
@@ -51,7 +52,7 @@ class AuthGatewayScreen extends StatelessWidget {
               Column(
                 children: [
                   ElevatedButton(
-                    onPressed: () => Navigator.pushNamed(context, '/signup'),
+                    onPressed: () => Navigator.pushNamed(context, AppRoutes.signup),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.primaryTeal,
                       foregroundColor: Colors.white,
@@ -73,7 +74,7 @@ class AuthGatewayScreen extends StatelessWidget {
                   const SizedBox(height: 12),
 
                   OutlinedButton(
-                    onPressed: () => Navigator.pushNamed(context, '/login'),
+                    onPressed: () => Navigator.pushNamed(context, AppRoutes.login),
                     style: OutlinedButton.styleFrom(
                       foregroundColor: AppColors.primaryTeal,
                       side: const BorderSide(color: AppColors.primaryTeal, width: 1),
